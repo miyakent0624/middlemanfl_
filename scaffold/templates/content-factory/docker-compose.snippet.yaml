@@ -1,0 +1,9 @@
+  content-factory:
+    image: ghcr.io/YOU/content-factory:0.1.0
+    restart: unless-stopped
+    environment:
+      - TZ=Australia/Adelaide
+    ports:
+      - "7083:7083"
+    volumes:
+      - /srv/middlemanfl/Work:/Work:rw

@@ -1,0 +1,17 @@
+[Unit]
+Description=MiddlemanFL Orchestrator
+After=network.target docker.service
+
+[Service]
+Type=simple
+User=middleman
+WorkingDirectory=/srv/middlemanfl
+EnvironmentFile=-/etc/middlemanfl/secrets.d/OPENAI.env
+ExecStart=/usr/bin/python3 -m orchestrator.main
+Restart=on-failure
+RestartSec=3
+StandardOutput=append:/var/log/middlemanfl/orchestrator.log
+StandardError=append:/var/log/middlemanfl/orchestrator.err
+
+[Install]
+WantedBy=multi-user.target

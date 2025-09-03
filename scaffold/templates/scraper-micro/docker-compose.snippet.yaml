@@ -1,0 +1,9 @@
+  scraper-micro:
+    image: ghcr.io/YOU/scraper-micro:0.1.0
+    restart: unless-stopped
+    environment:
+      - TZ=Australia/Adelaide
+    ports:
+      - "7080:7080"
+    volumes:
+      - /srv/middlemanfl/Work:/Work:rw

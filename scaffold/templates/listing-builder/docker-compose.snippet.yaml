@@ -1,0 +1,9 @@
+  listing-builder:
+    image: ghcr.io/YOU/listing-builder:0.1.0
+    restart: unless-stopped
+    environment:
+      - TZ=Australia/Adelaide
+    ports:
+      - "7081:7081"
+    volumes:
+      - /srv/middlemanfl/Work:/Work:rw

@@ -1,0 +1,12 @@
+- id: ops.deploy.tag
+  intent: "deploy image by tag to edge channel"
+  params:
+    - {name: image, type: string, required: true}
+    - {name: tag, type: string, required: true}
+  safety: {scope: work-only, approval: explain-approve-execute, dry_run: supported, undo_window_hours: 24}
+  telemetry: {emit: [duration_ms, result]}
+- id: ops.rollback.last_green
+  intent: "rollback service to last green release"
+  params: [{name: service, type: string, required: true}]
+  safety: {scope: work-only, approval: explain-approve-execute, dry_run: supported, undo_window_hours: 24}
+  telemetry: {emit: [duration_ms, result]}

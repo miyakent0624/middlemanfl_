@@ -1,0 +1,12 @@
+- id: browser.session.refresh
+  intent: "refresh a logged-in session"
+  params: []
+  safety: {scope: work-only, approval: explain-approve-execute, dry_run: supported, undo_window_hours: 24}
+  telemetry: {emit: [duration_ms, result]}
+- id: browser.scrape.table
+  intent: "scrape a single HTML table from a URL"
+  params:
+    - {name: url, type: string, required: true}
+    - {name: selector, type: string, required: true}
+  safety: {scope: work-only, approval: explain-approve-execute, dry_run: supported, undo_window_hours: 24}
+  telemetry: {emit: [duration_ms, result, rows]}

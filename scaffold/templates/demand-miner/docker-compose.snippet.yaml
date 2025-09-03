@@ -1,0 +1,9 @@
+  demand-miner:
+    image: ghcr.io/YOU/demand-miner:0.1.0
+    restart: unless-stopped
+    environment:
+      - TZ=Australia/Adelaide
+    ports:
+      - "7082:7082"
+    volumes:
+      - /srv/middlemanfl/Work:/Work:rw

@@ -1,0 +1,9 @@
+- id: platform.listings.create_draft
+  intent: "create product listing draft"
+  params:
+    - {name: market, type: enum, values: [ebay, etsy, shopify], required: true}
+    - {name: title, type: string, required: true}
+    - {name: images, type: list[path], required: true}
+    - {name: bullets, type: list[string], required: false}
+  safety: {scope: work-only, approval: explain-approve-execute, dry_run: supported, undo_window_hours: 24}
+  telemetry: {emit: [duration_ms, result, checksum]}

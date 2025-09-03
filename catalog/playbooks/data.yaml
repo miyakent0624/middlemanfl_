@@ -1,0 +1,7 @@
+- id: data.etl.normalize
+  intent: "normalize raw CSV/JSONL to Parquet/DuckDB"
+  params:
+    - {name: src, type: path, required: true}
+    - {name: out, type: path, required: true}
+  safety: {scope: work-only, approval: explain-approve-execute, dry_run: supported, undo_window_hours: 24}
+  telemetry: {emit: [duration_ms, result, rows]}

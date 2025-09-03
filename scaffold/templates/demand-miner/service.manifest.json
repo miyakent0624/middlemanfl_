@@ -1,0 +1,44 @@
+{
+  "id": "demand-miner",
+  "version": "0.1.0",
+  "repo": "gh:YOUR/repo@v0.1.0",
+  "channels": [
+    "edge",
+    "stable"
+  ],
+  "needs": {
+    "apis": [],
+    "headless_browser": false,
+    "storage": [
+      "artifacts"
+    ],
+    "queues": [
+      "tierB"
+    ],
+    "secrets": []
+  },
+  "config_schema": "./config.schema.json",
+  "healthcheck": {
+    "type": "http",
+    "target": "http://localhost:7082/health",
+    "interval_sec": 30,
+    "startup_grace_sec": 90,
+    "failure_threshold": 3
+  },
+  "playbooks_supported": [],
+  "runtimes": {
+    "container": {
+      "image": "ghcr.io/YOU/demand-miner:0.1.0",
+      "ports": [
+        0
+      ]
+    }
+  },
+  "rollback": {
+    "strategy": "last_green",
+    "snapshot_before_tier2": true
+  },
+  "audit": {
+    "append_only": true
+  }
+}

@@ -1,0 +1,7 @@
+- id: files.artifacts.rotate
+  intent: "rotate old artifact files"
+  params:
+    - {name: path, type: path, required: true}
+    - {name: keep_days, type: integer, required: true, default: 60}
+  safety: {scope: work-only, approval: explain-approve-execute, dry_run: supported, undo_window_hours: 24}
+  telemetry: {emit: [duration_ms, result, bytes_freed]}
